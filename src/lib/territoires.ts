@@ -8,10 +8,7 @@ export type IdTerritoire =
   | "martinique"
   | "guyane"
   | "la-reunion"
-  | "mayotte"
-  | "saint-pierre-et-miquelon"
-  | "saint-barthelemy"
-  | "saint-martin";
+  | "mayotte";
 
 export type Territoire = {
   id: IdTerritoire;
@@ -28,9 +25,6 @@ export const TERRITOIRES: Territoire[] = [
   { id: "guyane", nom: "Guyane", emprise: [[2.11, -54.6], [5.78, -51.6]] },
   { id: "la-reunion", nom: "La Réunion", emprise: [[-21.39, 55.21], [-20.87, 55.84]] },
   { id: "mayotte", nom: "Mayotte", emprise: [[-13.01, 45.01], [-12.63, 45.3]] },
-  { id: "saint-pierre-et-miquelon", nom: "Saint-Pierre-et-Miquelon", emprise: [[46.75, -56.42], [47.15, -56.12]] },
-  { id: "saint-barthelemy", nom: "Saint-Barthélemy", emprise: [[17.87, -62.88], [17.97, -62.78]] },
-  { id: "saint-martin", nom: "Saint-Martin", emprise: [[18.04, -63.16], [18.13, -62.97]] },
 ];
 
 export const TERRITOIRE_PAR_DEFAUT: IdTerritoire = "france-hexagonale";

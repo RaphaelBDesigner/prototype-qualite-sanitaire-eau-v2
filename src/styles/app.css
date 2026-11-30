@@ -951,7 +951,7 @@ html:not(.cadre-mobile) .bascule-affichage {
 
 /* Territoires en desktop : bande blanche posée en bas de la carte, 10 vignettes sur une ligne
  * (maquette « bande sur la carte », cf. NOTES.md). La mention © IGN reste visible en dessous. */
-/* Réduite à la demande de l'utilisateur (environ 812 × 148 px au lieu de 982 × 188), alignée à gauche
+/* Réduite à la demande de l'utilisateur (environ 572 × 132 px pour 7 territoires), alignée à gauche
  * en bas de la carte. */
 .bande-territoires {
   position: absolute;
@@ -965,16 +965,16 @@ html:not(.cadre-mobile) .bascule-affichage {
 }
 
 .selecteur-territoires__groupe--bande {
-  grid-template-columns: repeat(10, 4.75rem);
+  grid-template-columns: repeat(7, 4.75rem);
   gap: 0.25rem;
   padding: 0;
 }
 
 /* Vignettes de la bande, réduites (76 × 104 px au lieu de 93 × 132) : silhouette de 36 px à 8 px du haut,
- * nom en 12 px à 4 px dessous, centré (3 lignes de 16 px pour « Saint-Pierre-et-Miquelon »), 8 px en bas. */
+ * nom en 12 px à 4 px dessous, centré sur 1 ou 2 lignes de 16 px, 8 px en bas. */
 .selecteur-territoires__groupe--bande label {
   display: grid;
-  grid-template-rows: 2.25rem minmax(2rem, auto); /* noms sur 1 à 3 lignes */
+  grid-template-rows: 2.25rem minmax(2rem, auto); /* noms sur 1 ou 2 lignes */
   row-gap: 0.25rem;
   align-items: center;
   justify-items: center;
