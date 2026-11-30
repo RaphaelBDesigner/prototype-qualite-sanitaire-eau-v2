@@ -93,7 +93,7 @@ export function BlocIndicateur({ indicateur, statut, complement, titreAs: Titre 
               bodyAs="div"
               classes={{ title: fr.cx("fr-text--lg") }}
             >
-              {conclusionPrelevement(depasse(indicateur, affichee), statut).map((phrase) => (
+              {(affichee.conclusion ? [affichee.conclusion] : conclusionPrelevement(depasse(indicateur, affichee), statut)).map((phrase) => (
                 <p key={phrase} className={fr.cx("fr-text--sm", "fr-mb-1w")}>
                   {phrase}
                 </p>

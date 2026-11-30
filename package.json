@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "generer:communes": "node scripts/generer-communes.mjs",
-    "corriger:udi": "node scripts/corriger-udi.mjs"
+    "corriger:udi": "node scripts/corriger-udi.mjs",
+    "extraire:prelevements": "node scripts/extraire-prelevements.mjs"
   },
   "dependencies": {
     "@codegouvfr/react-dsfr": "^1.35.0",

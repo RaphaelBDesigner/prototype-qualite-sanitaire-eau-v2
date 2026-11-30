@@ -1,5 +1,5 @@
 {
-  "_source": "Contours : src/data/udi.geojson (DGS, UDI 2025, exports complets de Lille, Bordeaux et Lyon). Noms, communes desservies et états : fictifs ou déduits de la position des contours, pour le prototype.",
+  "_source": "Contours : src/data/udi.geojson (DGS, UDI 2025, exports complets de Lille, Bordeaux et Lyon). Noms, communes desservies et états : fictifs ou déduits de la position des contours, pour le prototype. Bordeaux : noms officiels et communes desservies des UDI repris des conclusions ARS de novembre 2026 ; aucune restriction (eau conforme selon l'ARS).",
   "communes": {
     "59350": {
       "nom": "Lille",
@@ -34,7 +34,9 @@
         "033002239",
         "033000460",
         "033002240",
-        "033002236"
+        "033002236",
+        "033002231",
+        "033002245"
       ]
     },
     "69123": {
@@ -126,54 +128,59 @@
       "statut": "aucune"
     },
     "033001214": {
-      "nom": "Bordeaux Centre",
+      "nom": "Paulin",
       "communes": [
-        "Bordeaux"
+        "Bordeaux",
+        "Cenon",
+        "Lormont"
       ],
-      "precision": "quartiers : centre, Chartrons, Grand Parc, La Bastide",
-      "statut": "restriction"
+      "statut": "aucune"
     },
     "033002019": {
-      "nom": "Bordeaux Sud",
+      "nom": "Bequet",
       "communes": [
         "Bordeaux"
       ],
-      "precision": "quartiers : Saint-Michel, Nansouty, Belcier",
       "statut": "aucune"
     },
     "033002228": {
-      "nom": "Bordeaux Lac",
+      "nom": "Amelin",
       "communes": [
-        "Bordeaux"
+        "Blanquefort",
+        "Bordeaux",
+        "Bruges"
       ],
-      "precision": "quartiers : Bordeaux Lac, Bacalan",
       "statut": "aucune"
     },
     "033001174": {
-      "nom": "Bordeaux Ouest",
+      "nom": "Cap Roux",
       "communes": [
-        "Bordeaux (Caudéran, Saint-Augustin)",
-        "Mérignac",
+        "Bordeaux",
         "Le Bouscat",
         "Bruges",
-        "Eysines"
+        "Eysines",
+        "Le Haillan",
+        "Mérignac"
       ],
       "statut": "aucune"
     },
     "033000493": {
       "nom": "Rive droite",
       "communes": [
-        "Floirac",
         "Cenon",
+        "Floirac",
         "Lormont"
       ],
       "statut": "aucune"
     },
     "033000447": {
-      "nom": "Bassens",
+      "nom": "Carbon Blanc moyen service",
       "communes": [
+        "Ambarès-et-Lagrave",
         "Bassens",
-        "Ambarès-et-Lagrave"
+        "Carbon-Blanc",
+        "Saint-Loubès",
+        "Sainte-Eulalie"
       ],
       "statut": "aucune"
     },
@@ -185,33 +192,39 @@
       "statut": "aucune"
     },
     "033000496": {
-      "nom": "Talence – Villenave",
+      "nom": "Saussette",
       "communes": [
+        "Bègles",
         "Talence",
         "Villenave-d’Ornon"
       ],
       "statut": "aucune"
     },
     "033002237": {
-      "nom": "Blanquefort – Parempuyre",
+      "nom": "Linas",
       "communes": [
         "Blanquefort",
-        "Parempuyre"
+        "Eysines",
+        "Parempuyre",
+        "Le Taillan-Médoc"
       ],
-      "statut": "interdiction"
+      "statut": "aucune"
     },
     "033000494": {
-      "nom": "Ambès",
+      "nom": "Presqu’île",
       "communes": [
         "Ambès",
-        "Saint-Louis-de-Montferrand"
+        "Saint-Louis-de-Montferrand",
+        "Saint-Vincent-de-Paul"
       ],
       "statut": "aucune"
     },
     "033002239": {
-      "nom": "Bouliac",
+      "nom": "Pasteur",
       "communes": [
-        "Bouliac"
+        "Bordeaux",
+        "Bouliac",
+        "Floirac"
       ],
       "statut": "aucune"
     },
@@ -224,16 +237,20 @@
       "statut": "aucune"
     },
     "033002240": {
-      "nom": "Pessac",
+      "nom": "Rouquet",
       "communes": [
+        "Mérignac",
         "Pessac"
       ],
       "statut": "aucune"
     },
     "033002236": {
-      "nom": "Talence Ouest",
-      "communes": [],
-      "precision": "Secteur entre Talence et Pessac",
+      "nom": "Haut Brion",
+      "communes": [
+        "Bordeaux",
+        "Pessac",
+        "Talence"
+      ],
       "statut": "aucune"
     },
     "059000552": {
@@ -283,6 +300,20 @@
         "Francheville",
         "Rillieux-la-Pape",
         "Décines-Charpieu"
+      ],
+      "statut": "aucune"
+    },
+    "033002231": {
+      "nom": "Cazeaux",
+      "communes": [
+        "Gradignan"
+      ],
+      "statut": "aucune"
+    },
+    "033002245": {
+      "nom": "Carbon Blanc bas service",
+      "communes": [
+        "Ambarès-et-Lagrave"
       ],
       "statut": "aucune"
     }

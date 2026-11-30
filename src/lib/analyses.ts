@@ -1,9 +1,11 @@
 import { secteurParCode } from "./secteurs";
+import { datesReelles, parametreHorsReference, prelevementDuJour, prelevementsReels, bilanReel } from "./prelevementsReels";
 
 /**
  * Résultats d'analyses du prototype (données fictives).
  * Pesticides et Dureté reprennent les valeurs des maquettes ; les autres paramètres sont générés
  * de façon déterministe à partir du code de l'UDI, pour que chaque secteur ait ses propres valeurs.
+ * UDI de Bordeaux : dates, conclusions et non-conformités des prélèvements réels de l'ARS (voir prelevementsReels.ts).
  */
 
 export type Groupe = "sanitaire" | "reference" | "caracteristique" | "radioactivite" | "surveillance";
@@ -14,7 +16,12 @@ export type Filtre = (typeof FILTRES)[number];
 
 export type EtatParametre = "depassement" | "surveiller" | "conforme";
 
-export type Mesure = { date: string; valeur: number };
+export type Mesure = {
+  date: string;
+  valeur: number;
+  /** Conclusion sanitaire de l'ARS du prélèvement (prélèvements réels uniquement). */
+  conclusion?: string;
+};
 
 export type Indicateur = {
   id: string;
@@ -77,7 +84,7 @@ export const GROUPES: { id: Groupe; titre: string; aide: string }[] = [
 /** Dates des prélèvements des 12 derniers mois (format ISO). */
 export const DATES_PRELEVEMENTS = ["2025-11-12", "2026-01-14", "2026-03-11", "2026-05-13", "2026-06-10", "2026-07-09"];
 
-const serie = (valeurs: number[]): Mesure[] => valeurs.map((valeur, i) => ({ date: DATES_PRELEVEMENTS[i], valeur }));
+const serie = (valeurs: number[], dates = DATES_PRELEVEMENTS): Mesure[] => valeurs.map((valeur, i) => ({ date: dates[i], valeur }));
 
 /** Générateur pseudo-aléatoire déterministe (mulberry32). */
 function aleatoire(graine: string) {
@@ -114,7 +121,6 @@ const DEFINITIONS: Definition[] = [
   { nom: "Nitrates/50 + Nitrites/3", groupe: "sanitaire", filtres: ["Nitrates"], unite: "sans unité", limite: 1, typique: 0.4, nbSubstances: 2, description: "Indicateur combinant nitrates et nitrites, qui doit rester inférieur à 1." },
   { nom: "Plomb", groupe: "sanitaire", unite: "µg/L", limite: 10, typique: 1.5, description: "Provient surtout des anciennes canalisations en plomb." },
   { nom: "Fluorures", groupe: "sanitaire", unite: "mg/L", limite: 1.5, typique: 0.2, description: "Présents naturellement dans certaines eaux souterraines." },
-  { nom: "Turbidité", groupe: "sanitaire", unite: "NFU", limite: 1, typique: 0.2, description: "Mesure de la limpidité de l’eau en sortie de traitement." },
   { nom: "Trihalométhanes (THM4)", groupe: "sanitaire", unite: "µg/L", limite: 100, typique: 15, nbSubstances: 4, description: "Sous-produits de la chloration de l’eau." },
   { nom: "1,2-dichloroéthane", groupe: "sanitaire", unite: "µg/L", limite: 3, typique: 0.1, description: "Solvant chloré d’origine industrielle." },
   { nom: "AHA (acides haloacétiques)", groupe: "sanitaire", unite: "µg/L", limite: 60, typique: 5, nbSubstances: 5, description: "Sous-produits de la désinfection de l’eau." },
@@ -147,6 +153,7 @@ const DEFINITIONS: Definition[] = [
   { nom: "Aluminium total", groupe: "reference", unite: "µg/L", limite: 200, typique: 20, description: "Peut provenir des produits de traitement de l’eau." },
   { nom: "Ammonium", groupe: "reference", unite: "mg/L", limite: 0.1, typique: 0.02, description: "Indicateur d’une pollution organique." },
   { nom: "Aspect", groupe: "reference", filtres: ["Couleur"], unite: "classe (0 = normal)", typique: 0, description: "Examen visuel de l’eau : limpidité, présence de particules." },
+  { nom: "Turbidité", groupe: "reference", unite: "NFU", limite: 2, typique: 0.2, description: "Mesure de la limpidité de l’eau au robinet." },
   { nom: "Bactéries coliformes", groupe: "reference", unite: "n/100 mL", limite: 0, typique: 0, description: "Indicateur de l’efficacité du traitement." },
   { nom: "Bactéries et spores sulfito-réductrices", groupe: "reference", unite: "n/100 mL", limite: 0, typique: 0, description: "Indicateur de l’efficacité de la filtration." },
   { nom: "Baryum", groupe: "reference", unite: "mg/L", limite: 0.7, typique: 0.05, description: "Élément d’origine naturelle." },
@@ -245,11 +252,11 @@ export const ECHELLE_DURETE = [
   { libelle: "Très dure", plage: "plus de 42 °f", max: Infinity },
 ];
 
-function generer(definition: Definition, codeUdi: string): Parametre {
+function generer(definition: Definition, codeUdi: string, dates = DATES_PRELEVEMENTS): Parametre {
   const id = identifiant(definition.nom);
   const hasard = aleatoire(`${codeUdi}-${id}`);
   const { typique, limite } = definition;
-  const valeurs = DATES_PRELEVEMENTS.map(() => {
+  const valeurs = dates.map(() => {
     if (typique === 0) return 0;
     const v = typique * (0.6 + hasard() * 0.8);
     // Les valeurs générées restent sous le seuil (les dépassements sont placés explicitement).
@@ -271,7 +278,7 @@ function generer(definition: Definition, codeUdi: string): Parametre {
         limite,
         seuil: definition.groupe === "sanitaire" ? "limite" : definition.groupe === "surveillance" ? "indicative" : "reference",
         description: definition.description,
-        mesures: serie(valeurs.map((v) => Number(v.toFixed(precision)))),
+        mesures: serie(valeurs.map((v) => Number(v.toFixed(precision))), dates),
       },
     ],
   };
@@ -301,10 +308,66 @@ const PESTICIDES_DEPASSEMENT: Parametre = {
   })),
 };
 
+/** Valeurs fictives d'un indicateur autour d'une valeur typique, une par date. */
+function valeursAutour(graine: string, dates: string[], typique: number, ecart: number, decimales: number) {
+  const hasard = aleatoire(graine);
+  return dates.map(() => Number((typique + (hasard() * 2 - 1) * ecart).toFixed(decimales)));
+}
+
+/** Valeur placée un jour de non-conformité à une référence de qualité (au-dessus de la référence). */
+const VALEURS_HORS_REFERENCE: Record<string, number> = { turbidite: 2.4, "bacteries-et-spores-sulfito-reductrices": 3 };
+
+/**
+ * UDI dont les prélèvements réels sont connus (Bordeaux) : mesures aux dates réelles, conclusion de l'ARS sur
+ * chaque prélèvement réel, et dépassement du paramètre cité par l'ARS les jours de non-conformité.
+ */
+function parametresReels(codeUdi: string): Parametre[] | undefined {
+  const dates = datesReelles(codeUdi);
+  const prelevements = prelevementsReels(codeUdi);
+  if (!dates || !prelevements) return undefined;
+  const generes = DEFINITIONS.map((definition) => generer(definition, codeUdi, dates));
+  const pesticides: Parametre = {
+    ...PESTICIDES,
+    indicateurs: PESTICIDES.indicateurs.map((indicateur) => ({
+      ...indicateur,
+      mesures: serie(valeursAutour(`${codeUdi}-${indicateur.id}`, dates, 0.04, 0.02, 3), dates),
+    })),
+  };
+  const durete: Parametre = {
+    ...DURETE,
+    indicateurs: DURETE.indicateurs.map((indicateur) => ({
+      ...indicateur,
+      mesures: serie(valeursAutour(`${codeUdi}-durete`, dates, 22.8, 1.2, 1), dates),
+    })),
+  };
+  const parametres = [pesticides, ...generes.slice(0, indexCalcium(generes)), durete, ...generes.slice(indexCalcium(generes))];
+  const datesDesPrelevements = new Set(prelevements.map((p) => p.date));
+  for (const parametre of parametres) {
+    for (const indicateur of parametre.indicateurs) {
+      indicateur.mesures = indicateur.mesures.map((mesure) => {
+        if (!datesDesPrelevements.has(mesure.date)) return mesure;
+        const prelevement = prelevementDuJour(prelevements, mesure.date);
+        const horsReference = parametreHorsReference(prelevement) === indicateur.id;
+        return {
+          ...mesure,
+          valeur: horsReference ? VALEURS_HORS_REFERENCE[indicateur.id] : mesure.valeur,
+          conclusion: prelevement.conclusion,
+        };
+      });
+    }
+  }
+  return parametres;
+}
+
 /** Tous les paramètres analysés pour une UDI. */
 export function parametresDeLUdi(codeUdi: string): Parametre[] {
   const enCache = cache.get(codeUdi);
   if (enCache) return enCache;
+  const reels = parametresReels(codeUdi);
+  if (reels) {
+    cache.set(codeUdi, reels);
+    return reels;
+  }
   const generes = DEFINITIONS.map((definition) => generer(definition, codeUdi));
   const sansRestriction = secteurParCode(codeUdi)?.secteur.properties.statut === "aucune";
   // Cohérence avec la situation du secteur : sans restriction connue, aucun paramètre ne dépasse son seuil
@@ -331,7 +394,8 @@ export function parametresDeLUdi(codeUdi: string): Parametre[] {
   }
   // Autres secteurs avec restriction ou interdiction : Pesticides (1 dépassement, « À surveiller ») et une référence
   // de qualité choisie de façon déterministe (2 dépassements, « Dépassement de limite »).
-  const candidats = generes.filter((p) => p.groupe === "reference" && (p.indicateurs[0].limite ?? 0) > 0);
+  // (La turbidité, ajoutée aux références pour les prélèvements réels de Bordeaux, n'est pas candidate.)
+  const candidats = generes.filter((p) => p.groupe === "reference" && p.id !== "turbidite" && (p.indicateurs[0].limite ?? 0) > 0);
   const choisi = candidats[Math.floor(aleatoire(codeUdi)() * candidats.length)].indicateurs[0];
   const valeurDepassement = Number(((choisi.limite ?? 0) * 1.2).toPrecision(2));
   choisi.mesures = choisi.mesures.map((m, i) => (i >= choisi.mesures.length - 2 ? { ...m, valeur: valeurDepassement } : m));
@@ -355,7 +419,8 @@ function etatSelonDepassements(nombre: number): EtatParametre {
 
 /** Nombre de prélèvements de la période où au moins un indicateur du paramètre dépasse son seuil. */
 export function nbDepassements(parametre: Parametre) {
-  return DATES_PRELEVEMENTS.filter((date) =>
+  const dates = new Set(parametre.indicateurs.flatMap((indicateur) => indicateur.mesures.map((m) => m.date)));
+  return [...dates].filter((date) =>
     parametre.indicateurs.some((indicateur) => indicateur.mesures.some((m) => m.date === date && depasse(indicateur, m))),
   ).length;
 }
@@ -370,11 +435,13 @@ export function etatIndicateur(indicateur: Indicateur): EtatParametre {
 
 /** Bilan des prélèvements de la période : un prélèvement est en dépassement si au moins un paramètre y dépasse son seuil. */
 export function bilanPrelevements(codeUdi: string) {
+  const reel = bilanReel(codeUdi);
+  if (reel) return reel;
   const parametres = parametresDeLUdi(codeUdi);
   const depassements = DATES_PRELEVEMENTS.filter((date) =>
     parametres.some((p) => p.indicateurs.some((indicateur) => indicateur.mesures.some((m) => m.date === date && depasse(indicateur, m)))),
   ).length;
-  return { conformes: DATES_PRELEVEMENTS.length - depassements, depassements };
+  return { conformes: DATES_PRELEVEMENTS.length - depassements, depassements, depassementsReference: 0 };
 }
 
 /** Format français : virgule décimale. */

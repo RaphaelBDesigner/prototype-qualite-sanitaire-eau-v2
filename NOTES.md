@@ -255,3 +255,13 @@ Maquette `maquettes/mobile-fiche-udi-restriction.png` (Figma 5575:94519, Lille C
 ## Territoires de la carte (v2)
 
 À la demande de l'utilisateur, seuls les départements d'outre-mer sont proposés, avec la France hexagonale et la Corse : France hexagonale, Corse, Guadeloupe, Martinique, Guyane, La Réunion, Mayotte (7 territoires, dans la bande desktop comme dans le sélecteur mobile). Les collectivités d'outre-mer présentes sur les maquettes (Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin) sont retirées, avec leurs silhouettes.
+
+## Données réelles de Bordeaux (contrôle sanitaire ARS, novembre 2026)
+- Source : export national des prélèvements `DIS_PLV_2026` (ARS), extrait par `npm run extraire:prelevements -- chemin/DIS_PLV_2026.txt` vers `src/data/prelevements-reels.json` (75 prélèvements du 2 au 18 novembre 2026, 15 UDI).
+- Repris tels quels : dates, conclusions sanitaires de l'ARS, conformités (limites et références de qualité). Les **valeurs des paramètres restent fictives** (le fichier des résultats `DIS_RESULT` n'est pas utilisé), mais elles sont calées sur ces dates : les jours où l'ARS signale une non-conformité de référence, le paramètre cité dépasse sa référence (turbidité 2,4 NFU pour une référence de 2 NFU ; bactéries et spores sulfito-réductrices 3/100 mL pour 0).
+- Historique fictif avant novembre (6 dates de décembre 2025 à octobre 2026) pour garder l'évolution sur 12 mois.
+- Fiche : « Dernière conclusion sanitaire » = conclusion ARS du dernier prélèvement ; conclusions ARS affichées sous chaque prélèvement réel dans les volets ; bilan 2026 avec un badge « Dépassement de référence » (info) distinct des dépassements de limite.
+- UDI : noms officiels mis en forme (Paulin, Bequet, Cap Roux…) et communes desservies d'après le fichier ARS ; ajout de Cazeaux (Gradignan) et Carbon Blanc bas service (Ambarès-et-Lagrave) ; toutes en « Aucune restriction connue » (eau conforme aux limites selon l'ARS). Latresne – Carignan (033000460) reste fictive (pas de prélèvement dans l'export).
+- La turbidité passe dans les références de qualité (2 NFU au robinet), comme dans les conclusions ARS.
+- La commune indiquée par l'export est la commune principale du réseau, pas forcément le lieu du prélèvement : elle n'est pas affichée.
+- Graphique d'évolution : avec des prélèvements rapprochés, une seule étiquette par mois (le prélèvement affiché est toujours étiqueté) ; la légende nomme le type de seuil (limite, référence, valeur indicative).

@@ -12,6 +12,22 @@ function etiquette(dateIso: string, selectionnee: boolean) {
   return selectionnee ? `${jour}/${mois}` : `${MOIS[Number(mois) - 1]}${annee.slice(2)}`;
 }
 
+const ECART_ETIQUETTES = 36;
+const NOMS_SEUIL = { limite: "Limite réglementaire", reference: "Référence de qualité", indicative: "Valeur indicative" };
+
+/**
+ * Indices des dates étiquetées sous l'axe : toujours le prélèvement affiché, puis le premier prélèvement de chaque
+ * mois, s'il reste assez de place (prélèvements rapprochés des UDI de Bordeaux).
+ */
+function indicesEtiquetes(dates: string[], index: number, x: (i: number) => number) {
+  const retenus = [index];
+  dates.forEach((date, i) => {
+    const premierDuMois = i === 0 || dates[i - 1].slice(0, 7) !== date.slice(0, 7);
+    if (i !== index && premierDuMois && retenus.every((j) => Math.abs(x(j) - x(i)) >= ECART_ETIQUETTES)) retenus.push(i);
+  });
+  return new Set(retenus);
+}
+
 /** Pas « rond » pour l'axe des ordonnées. */
 function pasAxe(maximum: number) {
   const brut = maximum / 4;
@@ -35,8 +51,10 @@ export function GraphiqueEvolution({ indicateur, index }: Props) {
   const hauteurUtile = HAUTEUR - MARGE.haut - MARGE.bas;
   const x = (i: number) => MARGE.gauche + (mesures.length === 1 ? largeurUtile / 2 : (i * largeurUtile) / (mesures.length - 1));
   const y = (v: number) => MARGE.haut + hauteurUtile - (v / haut) * hauteurUtile;
+  const etiquetes = indicesEtiquetes(mesures.map((m) => m.date), index, x);
+  const nomSeuil = NOMS_SEUIL[indicateur.seuil ?? "limite"];
   const decimales = pas < 0.1 ? 2 : pas < 1 ? 1 : 0;
-  const description = `Évolution de ${indicateur.nom} sur ${mesures.length} prélèvements, de ${formaterValeur(Math.min(...mesures.map((m) => m.valeur)))} à ${formaterValeur(Math.max(...mesures.map((m) => m.valeur)))} ${unite}${limite !== undefined ? `, limite réglementaire ${formaterValeur(limite)} ${unite}` : ""}. Le détail figure dans l’onglet Tableau.`;
+  const description = `Évolution de ${indicateur.nom} sur ${mesures.length} prélèvements, de ${formaterValeur(Math.min(...mesures.map((m) => m.valeur)))} à ${formaterValeur(Math.max(...mesures.map((m) => m.valeur)))} ${unite}${limite !== undefined ? `, ${nomSeuil.toLowerCase()} ${formaterValeur(limite)} ${unite}` : ""}. Le détail figure dans l’onglet Tableau.`;
 
   return (
     <figure className={fr.cx("fr-m-0")}>
@@ -63,7 +81,7 @@ export function GraphiqueEvolution({ indicateur, index }: Props) {
             className={depasse(indicateur, m) ? "graphique-evolution__point graphique-evolution__point--depassement" : "graphique-evolution__point"}
           />
         ))}
-        {mesures.map((m, i) => (
+        {mesures.map((m, i) => etiquetes.has(i) && (
           <text
             key={m.date}
             className={i === index ? "graphique-evolution__texte graphique-evolution__texte--actif" : "graphique-evolution__texte"}
@@ -83,7 +101,7 @@ export function GraphiqueEvolution({ indicateur, index }: Props) {
         {limite !== undefined && limite > 0 && (
           <li className="legende-graphique">
             <span className="legende-graphique__symbole legende-graphique__symbole--limite" />
-            Limite réglementaire ({formaterValeur(limite)} {unite})
+            {nomSeuil} ({formaterValeur(limite)} {unite})
           </li>
         )}
         <li className="legende-graphique">

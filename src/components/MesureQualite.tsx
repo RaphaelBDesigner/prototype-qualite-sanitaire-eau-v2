@@ -9,7 +9,7 @@ import { bilanPrelevements } from "../lib/analyses";
 /** Section « Mesure de la qualité de votre eau » : bilan 2025 noté, bilan 2026 en cours. */
 export function MesureQualite({ codeUdi, desktop }: { codeUdi: string; /** Bilan et suivi côte à côte, séparés par un filet, compteurs en badges (maquette desktop). */ desktop?: boolean }) {
   const boutonVolet = useBoutonVolet();
-  const { conformes, depassements } = bilanPrelevements(codeUdi);
+  const { conformes, depassements, depassementsReference } = bilanPrelevements(codeUdi);
   return (
     <section aria-labelledby="titre-mesure">
       <h2 id="titre-mesure" className={fr.cx(desktop ? "fr-h2" : "fr-h4")}>
@@ -38,10 +38,18 @@ export function MesureQualite({ codeUdi, desktop }: { codeUdi: string; /** Bilan
           </Badge>
         </li>
         {depassements > 0 && (
-          <li className="ligne-badge">
+          <li className={cx("ligne-badge", depassementsReference > 0 && fr.cx("fr-mb-1w"))}>
             <strong>{depassements}</strong>
             <Badge severity="warning" noIcon>
               {`Dépassement${depassements > 1 ? "s" : ""} de limite`}
+            </Badge>
+          </li>
+        )}
+        {depassementsReference > 0 && (
+          <li className="ligne-badge">
+            <strong>{depassementsReference}</strong>
+            <Badge severity="info" noIcon>
+              {`Dépassement${depassementsReference > 1 ? "s" : ""} de référence`}
             </Badge>
           </li>
         )}

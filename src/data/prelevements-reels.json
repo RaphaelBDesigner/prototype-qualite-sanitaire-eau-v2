@@ -1,0 +1,935 @@
+{
+ "_source": "Contrôle sanitaire de l'eau potable (ARS), fichier DIS_PLV_2026 : prélèvements du 2026-11-02 au 2026-11-18, UDI de Bordeaux du prototype. Conclusions reprises telles quelles.",
+ "udi": {
+  "033000447": [
+   {
+    "date": "2026-11-03",
+    "heure": "09:40",
+    "commune": "Yvrac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "10:00",
+    "commune": "Carbon-Blanc",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "10:10",
+    "commune": "Saint-Loubès",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "12:05",
+    "commune": "Ambarès-et-Lagrave",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033000493": [
+   {
+    "date": "2026-11-02",
+    "heure": "13:30",
+    "commune": "Bordeaux",
+    "conclusion": "Eau conforme aux limites réglementaires de qualité des eaux destinées à la consommation humaine pour les paramètres mesurés mais ne satisfaisant pas aux références de qualité pour le paramètre des spores et bactéries sulfito-réductrices. Le prélèvement de confirmation réalisé le 6 novembre s’est révélé conforme pour ce paramètre.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "N",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "14:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:10",
+    "commune": "Cenon",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:30",
+    "commune": "Lormont",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "09:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "09:20",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "09:45",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "10:10",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "12:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-06",
+    "heure": "10:20",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "12:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033000494": [
+   {
+    "date": "2026-11-03",
+    "heure": "10:35",
+    "commune": "Saint-Louis-de-Montferrand",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "11:00",
+    "commune": "Ambès",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033000495": [
+   {
+    "date": "2026-11-02",
+    "heure": "08:55",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "10:20",
+    "commune": "Bègles",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "10:35",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-09",
+    "heure": "10:50",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033000496": [
+   {
+    "date": "2026-11-02",
+    "heure": "08:55",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "09:45",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "10:45",
+    "commune": "Talence",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-09",
+    "heure": "10:50",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "10:00",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau conforme aux limites réglementaires de qualité des eaux destinées à la consommation humaine pour les paramètres mesurés mais ne satisfaisant pas aux références de qualité pour le paramètre turbidité. Le prélèvement de confirmation réalisé le 18 novembre s’est révélé conforme pour ce paramètre.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "N"
+    }
+   },
+   {
+    "date": "2026-11-18",
+    "heure": "13:15",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "S",
+     "chimique": "C",
+     "referenceBact": "S",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033001174": [
+   {
+    "date": "2026-11-02",
+    "heure": "12:50",
+    "commune": "Le Bouscat",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "14:30",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "12:05",
+    "commune": "Saint-Médard-en-Jalles",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "11:10",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "10:45",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "11:10",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "11:30",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "13:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "14:00",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033001214": [
+   {
+    "date": "2026-11-02",
+    "heure": "13:30",
+    "commune": "Bordeaux",
+    "conclusion": "Eau conforme aux limites réglementaires de qualité des eaux destinées à la consommation humaine pour les paramètres mesurés mais ne satisfaisant pas aux références de qualité pour le paramètre des spores et bactéries sulfito-réductrices. Le prélèvement de confirmation réalisé le 6 novembre s’est révélé conforme pour ce paramètre.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "N",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "14:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "12:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-06",
+    "heure": "10:20",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "10:00",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau conforme aux limites réglementaires de qualité des eaux destinées à la consommation humaine pour les paramètres mesurés mais ne satisfaisant pas aux références de qualité pour le paramètre turbidité. Le prélèvement de confirmation réalisé le 18 novembre s’est révélé conforme pour ce paramètre.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "N"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "12:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-18",
+    "heure": "13:15",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "S",
+     "chimique": "C",
+     "referenceBact": "S",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002019": [
+   {
+    "date": "2026-11-02",
+    "heure": "08:55",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "09:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "09:20",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "09:45",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "heure": "10:10",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-09",
+    "heure": "10:50",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-12",
+    "heure": "10:00",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau conforme aux limites réglementaires de qualité des eaux destinées à la consommation humaine pour les paramètres mesurés mais ne satisfaisant pas aux références de qualité pour le paramètre turbidité. Le prélèvement de confirmation réalisé le 18 novembre s’est révélé conforme pour ce paramètre.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "N"
+    }
+   },
+   {
+    "date": "2026-11-18",
+    "heure": "13:15",
+    "commune": "Villenave-d’Ornon",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "S",
+     "chimique": "C",
+     "referenceBact": "S",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002228": [
+   {
+    "date": "2026-11-02",
+    "heure": "11:00",
+    "commune": "Bordeaux",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002231": [
+   {
+    "date": "2026-11-02",
+    "heure": "08:55",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-05",
+    "heure": "11:00",
+    "commune": "Gradignan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-05",
+    "heure": "11:25",
+    "commune": "Gradignan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-09",
+    "heure": "10:50",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002236": [
+   {
+    "date": "2026-11-02",
+    "heure": "08:55",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-02",
+    "heure": "11:05",
+    "commune": "Talence",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-09",
+    "heure": "10:50",
+    "commune": "Léognan",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002237": [
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "12:05",
+    "commune": "Saint-Médard-en-Jalles",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002239": [
+   {
+    "date": "2026-11-03",
+    "heure": "08:45",
+    "commune": "Floirac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002240": [
+   {
+    "date": "2026-11-02",
+    "heure": "08:40",
+    "commune": "Pessac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "09:20",
+    "commune": "Mérignac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-05",
+    "heure": "09:10",
+    "commune": "Pessac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-05",
+    "heure": "09:45",
+    "commune": "Pessac",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ],
+  "033002245": [
+   {
+    "date": "2026-11-03",
+    "heure": "10:35",
+    "commune": "Ambarès-et-Lagrave",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   },
+   {
+    "date": "2026-11-03",
+    "heure": "11:40",
+    "commune": "Ambarès-et-Lagrave",
+    "conclusion": "Eau d’alimentation conforme aux exigences de qualité en vigueur pour l’ensemble des paramètres mesurés.",
+    "conformite": {
+     "bacterio": "C",
+     "chimique": "C",
+     "referenceBact": "C",
+     "referenceChim": "C"
+    }
+   }
+  ]
+ }
+}

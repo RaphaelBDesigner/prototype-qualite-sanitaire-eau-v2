@@ -14,6 +14,8 @@ import { FaqDeuxColonnes } from "../components/FaqDeuxColonnes";
 import { routeCommune, secteurParCode, type StatutSecteur } from "../lib/secteurs";
 import { infosCommune } from "../lib/communes";
 import { useDesktop } from "../lib/useMediaQuery";
+import { dernierPrelevement } from "../lib/prelevementsReels";
+import { formaterDate } from "../lib/analyses";
 
 const CONCLUSIONS: Record<StatutSecteur, ReactNode> = {
   interdiction: (
@@ -69,8 +71,19 @@ const QUESTIONS_FICHE = (
   </>
 );
 
-const NOTE_CONCLUSION =
-  "Cette conclusion porte sur le prélèvement du 9 juillet 2026. Une évaluation sur une période plus longue est envisagée et nécessaire pour une interprétation sanitaire.";
+const SUITE_NOTE = "Une évaluation sur une période plus longue est envisagée et nécessaire pour une interprétation sanitaire.";
+
+/** Dernière conclusion : celle de l'ARS sur le dernier prélèvement réel (Bordeaux), sinon le texte fictif du statut. */
+function avisSanitaire(codeUdi: string, statut: StatutSecteur): { conclusion: ReactNode; note: string } {
+  const prelevement = dernierPrelevement(codeUdi);
+  if (prelevement) {
+    return {
+      conclusion: prelevement.conclusion,
+      note: `Cette conclusion porte sur le prélèvement du ${formaterDate(prelevement.date, "long")}. ${SUITE_NOTE}`,
+    };
+  }
+  return { conclusion: CONCLUSIONS[statut], note: `Cette conclusion porte sur le prélèvement du 9 juillet 2026. ${SUITE_NOTE}` };
+}
 
 export function FicheSecteur() {
   const { id = "" } = useParams();
@@ -123,9 +136,9 @@ export function FicheSecteur() {
               Avis sanitaire
             </h2>
             <h3 className={fr.cx("fr-text--lg", "fr-text--bold", "fr-mb-1w")}>Dernière conclusion sanitaire</h3>
-            <p className={fr.cx("fr-text--sm", "fr-mb-3w")}>{CONCLUSIONS[statut]}</p>
+            <p className={fr.cx("fr-text--sm", "fr-mb-3w")}>{avisSanitaire(id, statut).conclusion}</p>
             <p className={`${fr.cx("fr-text--sm", "fr-mb-0")} fr-text-mention--grey`}>
-              <em>{NOTE_CONCLUSION}</em>
+              <em>{avisSanitaire(id, statut).note}</em>
             </p>
           </section>
           <ContactsUtiles infos={infos} />
@@ -183,9 +196,9 @@ function FicheDesktop({ enTete, codeUdi, statut, secteur, infos }: PropsDesktop)
                 </h2>
                 {/* Maquette mise à jour : conclusion en texte simple, sans mise en avant. */}
                 <h3 className={fr.cx("fr-text--lg", "fr-text--bold", "fr-mb-1w")}>Dernière conclusion sanitaire</h3>
-                <p className={fr.cx("fr-text--md", "fr-mb-3w")}>{CONCLUSIONS[statut]}</p>
+                <p className={fr.cx("fr-text--md", "fr-mb-3w")}>{avisSanitaire(codeUdi, statut).conclusion}</p>
                 <p className={`${fr.cx("fr-text--md", "fr-mb-0")} fr-text-mention--grey`}>
-                  <em>{NOTE_CONCLUSION}</em>
+                  <em>{avisSanitaire(codeUdi, statut).note}</em>
                 </p>
               </section>
             </div>
