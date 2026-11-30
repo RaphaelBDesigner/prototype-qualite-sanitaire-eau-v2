@@ -970,7 +970,7 @@ html:not(.cadre-mobile) .bascule-affichage {
   padding: 0;
 }
 
-/* Vignettes de la bande, réduites (76 × 104 px au lieu de 93 × 132) : silhouette de 36 px à 8 px du haut,
+/* Vignettes de la bande, réduites (76 × 88 px au lieu de 93 × 132) : silhouette de 36 px à 8 px du haut,
  * nom en 12 px à 4 px dessous, centré sur 1 ou 2 lignes de 16 px, 8 px en bas. */
 .selecteur-territoires__groupe--bande label {
   display: grid;
